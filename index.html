@@ -468,9 +468,18 @@ function makeResolver(teams, matches, standings) {
       a = m.pen_a;
       b = m.pen_b;
     }
-    if (a == null || a === b) return null;
-    const id = a > b !== lose ? m.team_a : m.team_b;
-    return byId[id] || null;
+    // do not advance until winner is confirmed
+    if (a == null || b == null || a === b) return null;
+
+    // resolve team using their actual fixture slots
+    const { a: teamA, b: teamB } = sides(m);
+
+    if (!teamA || !teamB) return null;
+
+    return (a > b !== lose) ? teamA : teamB;
+    
+    // earlier code const id = a > b !== lose ? m.team_a : m.team_b;
+    // earlie code return byId[id] || null;
   };
   const resolve = src => {
     if (!src) return null;
